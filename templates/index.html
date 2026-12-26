@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Billing — FastAPI + Get Snappy Example</title>
+    <link rel="stylesheet" href="/assets/app.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div>
+          <h1>Invoices</h1>
+          <p class="subtitle">FastAPI + Jinja2 + pytest visual regression via Get Snappy's HTTP wire contract.</p>
+        </div>
+        <span class="filter-pill">Filter: {{ status }}</span>
+      </header>
+
+      <section class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>Invoice</th>
+              <th>Customer</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for inv in invoices %}
+            <tr>
+              <td><strong>{{ inv.id }}</strong></td>
+              <td>{{ inv.customer }}</td>
+              <td class="mono">{{ inv.amount }}</td>
+              <td><span class="badge badge--{{ inv.status }}">{{ inv.status|capitalize }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

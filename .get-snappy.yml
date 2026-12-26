@@ -1,0 +1,4 @@
+test_command: "uv run pytest"
+browsers:
+  - "chrome"
+local_dist_dir: "static"
